@@ -11,6 +11,8 @@ with fixes for issues encountered by [mozilla/rkv](https://github.com/mozilla/rk
 
 Every build of the Pants fork compiles the vendored LMDB 0.9.24 sources, including on hosts with a system LMDB installation.
 
+The native archive is `pants_lmdb`. Its LMDB symbols use the `pants_lmdb_` prefix (for example, `pants_lmdb_mdb_version`). Rust callers use the original wrapper and sys identifiers and can link a second LMDB implementation that owns the ordinary C names.
+
 ## Building from Source
 
 ```bash

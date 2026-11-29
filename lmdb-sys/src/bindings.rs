@@ -206,6 +206,7 @@ extern "C" {
     #[doc = " @param[out] minor if non-NULL, the library minor version number is copied here"]
     #[doc = " @param[out] patch if non-NULL, the library patch version number is copied here"]
     #[doc = " @retval \"version string\" The library version as a string"]
+    #[link_name = "pants_lmdb_mdb_version"]
     pub fn mdb_version(
         major: *mut ::libc::c_int,
         minor: *mut ::libc::c_int,
@@ -222,6 +223,7 @@ extern "C" {
     #[doc = " returned. See @ref errors for a list of LMDB-specific error codes."]
     #[doc = " @param[in] err The error code"]
     #[doc = " @retval \"error message\" The description of the error"]
+    #[link_name = "pants_lmdb_mdb_strerror"]
     pub fn mdb_strerror(err: ::libc::c_int) -> *mut ::libc::c_char;
 }
 extern "C" {
@@ -235,6 +237,7 @@ extern "C" {
     #[doc = " depending on usage requirements."]
     #[doc = " @param[out] env The address where the new handle will be stored"]
     #[doc = " @return A non-zero error value on failure and 0 on success."]
+    #[link_name = "pants_lmdb_mdb_env_create"]
     pub fn mdb_env_create(env: *mut *mut MDB_env) -> ::libc::c_int;
 }
 extern "C" {
@@ -358,6 +361,7 @@ extern "C" {
     #[doc = "\t<li>EACCES - the user didn't have permission to access the environment files."]
     #[doc = "\t<li>EAGAIN - the environment was locked by another process."]
     #[doc = " </ul>"]
+    #[link_name = "pants_lmdb_mdb_env_open"]
     pub fn mdb_env_open(
         env: *mut MDB_env,
         path: *const ::libc::c_char,
@@ -379,6 +383,7 @@ extern "C" {
     #[doc = " directory must already exist and be writable but must otherwise be"]
     #[doc = " empty."]
     #[doc = " @return A non-zero error value on failure and 0 on success."]
+    #[link_name = "pants_lmdb_mdb_env_copy"]
     pub fn mdb_env_copy(env: *mut MDB_env, path: *const ::libc::c_char) -> ::libc::c_int;
 }
 extern "C" {
@@ -394,6 +399,7 @@ extern "C" {
     #[doc = " @param[in] fd The filedescriptor to write the copy to. It must"]
     #[doc = " have already been opened for Write access."]
     #[doc = " @return A non-zero error value on failure and 0 on success."]
+    #[link_name = "pants_lmdb_mdb_env_copyfd"]
     pub fn mdb_env_copyfd(env: *mut MDB_env, fd: mdb_filehandle_t) -> ::libc::c_int;
 }
 extern "C" {
@@ -419,6 +425,7 @@ extern "C" {
     #[doc = "\t\tCurrently it fails if the environment has suffered a page leak."]
     #[doc = " </ul>"]
     #[doc = " @return A non-zero error value on failure and 0 on success."]
+    #[link_name = "pants_lmdb_mdb_env_copy2"]
     pub fn mdb_env_copy2(
         env: *mut MDB_env,
         path: *const ::libc::c_char,
@@ -442,6 +449,7 @@ extern "C" {
     #[doc = " @param[in] flags Special options for this operation."]
     #[doc = " See #mdb_env_copy2() for options."]
     #[doc = " @return A non-zero error value on failure and 0 on success."]
+    #[link_name = "pants_lmdb_mdb_env_copyfd2"]
     pub fn mdb_env_copyfd2(
         env: *mut MDB_env,
         fd: mdb_filehandle_t,
@@ -454,6 +462,7 @@ extern "C" {
     #[doc = " @param[in] env An environment handle returned by #mdb_env_create()"]
     #[doc = " @param[out] stat The address of an #MDB_stat structure"]
     #[doc = " \twhere the statistics will be copied"]
+    #[link_name = "pants_lmdb_mdb_env_stat"]
     pub fn mdb_env_stat(env: *mut MDB_env, stat: *mut MDB_stat) -> ::libc::c_int;
 }
 extern "C" {
@@ -462,6 +471,7 @@ extern "C" {
     #[doc = " @param[in] env An environment handle returned by #mdb_env_create()"]
     #[doc = " @param[out] stat The address of an #MDB_envinfo structure"]
     #[doc = " \twhere the information will be copied"]
+    #[link_name = "pants_lmdb_mdb_env_info"]
     pub fn mdb_env_info(env: *mut MDB_env, stat: *mut MDB_envinfo) -> ::libc::c_int;
 }
 extern "C" {
@@ -483,6 +493,7 @@ extern "C" {
     #[doc = "\t<li>EINVAL - an invalid parameter was specified."]
     #[doc = "\t<li>EIO - an error occurred during synchronization."]
     #[doc = " </ul>"]
+    #[link_name = "pants_lmdb_mdb_env_sync"]
     pub fn mdb_env_sync(env: *mut MDB_env, force: ::libc::c_int) -> ::libc::c_int;
 }
 extern "C" {
@@ -493,6 +504,7 @@ extern "C" {
     #[doc = " use any such handles after calling this function will cause a SIGSEGV."]
     #[doc = " The environment handle will be freed and must not be used again after this call."]
     #[doc = " @param[in] env An environment handle returned by #mdb_env_create()"]
+    #[link_name = "pants_lmdb_mdb_env_close"]
     pub fn mdb_env_close(env: *mut MDB_env);
 }
 extern "C" {
@@ -509,6 +521,7 @@ extern "C" {
     #[doc = " <ul>"]
     #[doc = "\t<li>EINVAL - an invalid parameter was specified."]
     #[doc = " </ul>"]
+    #[link_name = "pants_lmdb_mdb_env_set_flags"]
     pub fn mdb_env_set_flags(
         env: *mut MDB_env,
         flags: ::libc::c_uint,
@@ -525,6 +538,7 @@ extern "C" {
     #[doc = " <ul>"]
     #[doc = "\t<li>EINVAL - an invalid parameter was specified."]
     #[doc = " </ul>"]
+    #[link_name = "pants_lmdb_mdb_env_get_flags"]
     pub fn mdb_env_get_flags(env: *mut MDB_env, flags: *mut ::libc::c_uint) -> ::libc::c_int;
 }
 extern "C" {
@@ -539,6 +553,7 @@ extern "C" {
     #[doc = " <ul>"]
     #[doc = "\t<li>EINVAL - an invalid parameter was specified."]
     #[doc = " </ul>"]
+    #[link_name = "pants_lmdb_mdb_env_get_path"]
     pub fn mdb_env_get_path(env: *mut MDB_env, path: *mut *const ::libc::c_char) -> ::libc::c_int;
 }
 extern "C" {
@@ -555,6 +570,7 @@ extern "C" {
     #[doc = " <ul>"]
     #[doc = "\t<li>EINVAL - an invalid parameter was specified."]
     #[doc = " </ul>"]
+    #[link_name = "pants_lmdb_mdb_env_get_fd"]
     pub fn mdb_env_get_fd(env: *mut MDB_env, fd: *mut mdb_filehandle_t) -> ::libc::c_int;
 }
 extern "C" {
@@ -589,6 +605,7 @@ extern "C" {
     #[doc = "\t<li>EINVAL - an invalid parameter was specified, or the environment has"]
     #[doc = "   \tan active write transaction."]
     #[doc = " </ul>"]
+    #[link_name = "pants_lmdb_mdb_env_set_mapsize"]
     pub fn mdb_env_set_mapsize(env: *mut MDB_env, size: usize) -> ::libc::c_int;
 }
 extern "C" {
@@ -608,6 +625,7 @@ extern "C" {
     #[doc = " <ul>"]
     #[doc = "\t<li>EINVAL - an invalid parameter was specified, or the environment is already open."]
     #[doc = " </ul>"]
+    #[link_name = "pants_lmdb_mdb_env_set_maxreaders"]
     pub fn mdb_env_set_maxreaders(env: *mut MDB_env, readers: ::libc::c_uint) -> ::libc::c_int;
 }
 extern "C" {
@@ -620,6 +638,7 @@ extern "C" {
     #[doc = " <ul>"]
     #[doc = "\t<li>EINVAL - an invalid parameter was specified."]
     #[doc = " </ul>"]
+    #[link_name = "pants_lmdb_mdb_env_get_maxreaders"]
     pub fn mdb_env_get_maxreaders(env: *mut MDB_env, readers: *mut ::libc::c_uint)
         -> ::libc::c_int;
 }
@@ -641,6 +660,7 @@ extern "C" {
     #[doc = " <ul>"]
     #[doc = "\t<li>EINVAL - an invalid parameter was specified, or the environment is already open."]
     #[doc = " </ul>"]
+    #[link_name = "pants_lmdb_mdb_env_set_maxdbs"]
     pub fn mdb_env_set_maxdbs(env: *mut MDB_env, dbs: MDB_dbi) -> ::libc::c_int;
 }
 extern "C" {
@@ -650,6 +670,7 @@ extern "C" {
     #[doc = " See @ref MDB_val."]
     #[doc = " @param[in] env An environment handle returned by #mdb_env_create()"]
     #[doc = " @return The maximum size of a key we can write"]
+    #[link_name = "pants_lmdb_mdb_env_get_maxkeysize"]
     pub fn mdb_env_get_maxkeysize(env: *mut MDB_env) -> ::libc::c_int;
 }
 extern "C" {
@@ -658,6 +679,7 @@ extern "C" {
     #[doc = " @param[in] env An environment handle returned by #mdb_env_create()"]
     #[doc = " @param[in] ctx An arbitrary pointer for whatever the application needs."]
     #[doc = " @return A non-zero error value on failure and 0 on success."]
+    #[link_name = "pants_lmdb_mdb_env_set_userctx"]
     pub fn mdb_env_set_userctx(env: *mut MDB_env, ctx: *mut ::libc::c_void) -> ::libc::c_int;
 }
 extern "C" {
@@ -665,6 +687,7 @@ extern "C" {
     #[doc = ""]
     #[doc = " @param[in] env An environment handle returned by #mdb_env_create()"]
     #[doc = " @return The pointer set by #mdb_env_set_userctx()."]
+    #[link_name = "pants_lmdb_mdb_env_get_userctx"]
     pub fn mdb_env_get_userctx(env: *mut MDB_env) -> *mut ::libc::c_void;
 }
 #[doc = " @brief A callback function for most LMDB assert() failures,"]
@@ -681,6 +704,7 @@ extern "C" {
     #[doc = " @param[in] env An environment handle returned by #mdb_env_create()."]
     #[doc = " @param[in] func An #MDB_assert_func function, or 0."]
     #[doc = " @return A non-zero error value on failure and 0 on success."]
+    #[link_name = "pants_lmdb_mdb_env_set_assert"]
     pub fn mdb_env_set_assert(env: *mut MDB_env, func: MDB_assert_func) -> ::libc::c_int;
 }
 extern "C" {
@@ -717,6 +741,7 @@ extern "C" {
     #[doc = "\t\tthe reader lock table is full. See #mdb_env_set_maxreaders()."]
     #[doc = "\t<li>ENOMEM - out of memory."]
     #[doc = " </ul>"]
+    #[link_name = "pants_lmdb_mdb_txn_begin"]
     pub fn mdb_txn_begin(
         env: *mut MDB_env,
         parent: *mut MDB_txn,
@@ -728,6 +753,7 @@ extern "C" {
     #[doc = " @brief Returns the transaction's #MDB_env"]
     #[doc = ""]
     #[doc = " @param[in] txn A transaction handle returned by #mdb_txn_begin()"]
+    #[link_name = "pants_lmdb_mdb_txn_env"]
     pub fn mdb_txn_env(txn: *mut MDB_txn) -> *mut MDB_env;
 }
 extern "C" {
@@ -739,6 +765,7 @@ extern "C" {
     #[doc = ""]
     #[doc = " @param[in] txn A transaction handle returned by #mdb_txn_begin()"]
     #[doc = " @return A transaction ID, valid if input is an active transaction."]
+    #[link_name = "pants_lmdb_mdb_txn_id"]
     pub fn mdb_txn_id(txn: *mut MDB_txn) -> usize;
 }
 extern "C" {
@@ -757,6 +784,7 @@ extern "C" {
     #[doc = "\t<li>EIO - a low-level I/O error occurred while writing."]
     #[doc = "\t<li>ENOMEM - out of memory."]
     #[doc = " </ul>"]
+    #[link_name = "pants_lmdb_mdb_txn_commit"]
     pub fn mdb_txn_commit(txn: *mut MDB_txn) -> ::libc::c_int;
 }
 extern "C" {
@@ -767,6 +795,7 @@ extern "C" {
     #[doc = " @note Earlier documentation incorrectly said all cursors would be freed."]
     #[doc = " Only write-transactions free cursors."]
     #[doc = " @param[in] txn A transaction handle returned by #mdb_txn_begin()"]
+    #[link_name = "pants_lmdb_mdb_txn_abort"]
     pub fn mdb_txn_abort(txn: *mut MDB_txn);
 }
 extern "C" {
@@ -786,6 +815,7 @@ extern "C" {
     #[doc = " from being reused when writers commit new data, and so under heavy load"]
     #[doc = " the database size may grow much more rapidly than otherwise."]
     #[doc = " @param[in] txn A transaction handle returned by #mdb_txn_begin()"]
+    #[link_name = "pants_lmdb_mdb_txn_reset"]
     pub fn mdb_txn_reset(txn: *mut MDB_txn);
 }
 extern "C" {
@@ -802,6 +832,7 @@ extern "C" {
     #[doc = "\t\tmust be shut down."]
     #[doc = "\t<li>EINVAL - an invalid parameter was specified."]
     #[doc = " </ul>"]
+    #[link_name = "pants_lmdb_mdb_txn_renew"]
     pub fn mdb_txn_renew(txn: *mut MDB_txn) -> ::libc::c_int;
 }
 extern "C" {
@@ -872,6 +903,7 @@ extern "C" {
     #[doc = "\t\tand #MDB_CREATE was not specified."]
     #[doc = "\t<li>#MDB_DBS_FULL - too many databases have been opened. See #mdb_env_set_maxdbs()."]
     #[doc = " </ul>"]
+    #[link_name = "pants_lmdb_mdb_dbi_open"]
     pub fn mdb_dbi_open(
         txn: *mut MDB_txn,
         name: *const ::libc::c_char,
@@ -891,6 +923,7 @@ extern "C" {
     #[doc = " <ul>"]
     #[doc = "\t<li>EINVAL - an invalid parameter was specified."]
     #[doc = " </ul>"]
+    #[link_name = "pants_lmdb_mdb_stat"]
     pub fn mdb_stat(txn: *mut MDB_txn, dbi: MDB_dbi, stat: *mut MDB_stat) -> ::libc::c_int;
 }
 extern "C" {
@@ -900,6 +933,7 @@ extern "C" {
     #[doc = " @param[in] dbi A database handle returned by #mdb_dbi_open()"]
     #[doc = " @param[out] flags Address where the flags will be returned."]
     #[doc = " @return A non-zero error value on failure and 0 on success."]
+    #[link_name = "pants_lmdb_mdb_dbi_flags"]
     pub fn mdb_dbi_flags(
         txn: *mut MDB_txn,
         dbi: MDB_dbi,
@@ -922,6 +956,7 @@ extern "C" {
     #[doc = ""]
     #[doc = " @param[in] env An environment handle returned by #mdb_env_create()"]
     #[doc = " @param[in] dbi A database handle returned by #mdb_dbi_open()"]
+    #[link_name = "pants_lmdb_mdb_dbi_close"]
     pub fn mdb_dbi_close(env: *mut MDB_env, dbi: MDB_dbi);
 }
 extern "C" {
@@ -933,6 +968,7 @@ extern "C" {
     #[doc = " @param[in] del 0 to empty the DB, 1 to delete it from the"]
     #[doc = " environment and close the DB handle."]
     #[doc = " @return A non-zero error value on failure and 0 on success."]
+    #[link_name = "pants_lmdb_mdb_drop"]
     pub fn mdb_drop(txn: *mut MDB_txn, dbi: MDB_dbi, del: ::libc::c_int) -> ::libc::c_int;
 }
 extern "C" {
@@ -954,6 +990,7 @@ extern "C" {
     #[doc = " <ul>"]
     #[doc = "\t<li>EINVAL - an invalid parameter was specified."]
     #[doc = " </ul>"]
+    #[link_name = "pants_lmdb_mdb_set_compare"]
     pub fn mdb_set_compare(txn: *mut MDB_txn, dbi: MDB_dbi, cmp: MDB_cmp_func) -> ::libc::c_int;
 }
 extern "C" {
@@ -977,6 +1014,7 @@ extern "C" {
     #[doc = " <ul>"]
     #[doc = "\t<li>EINVAL - an invalid parameter was specified."]
     #[doc = " </ul>"]
+    #[link_name = "pants_lmdb_mdb_set_dupsort"]
     pub fn mdb_set_dupsort(txn: *mut MDB_txn, dbi: MDB_dbi, cmp: MDB_cmp_func) -> ::libc::c_int;
 }
 extern "C" {
@@ -997,6 +1035,7 @@ extern "C" {
     #[doc = " <ul>"]
     #[doc = "\t<li>EINVAL - an invalid parameter was specified."]
     #[doc = " </ul>"]
+    #[link_name = "pants_lmdb_mdb_set_relfunc"]
     pub fn mdb_set_relfunc(txn: *mut MDB_txn, dbi: MDB_dbi, rel: MDB_rel_func) -> ::libc::c_int;
 }
 extern "C" {
@@ -1013,6 +1052,7 @@ extern "C" {
     #[doc = " <ul>"]
     #[doc = "\t<li>EINVAL - an invalid parameter was specified."]
     #[doc = " </ul>"]
+    #[link_name = "pants_lmdb_mdb_set_relctx"]
     pub fn mdb_set_relctx(
         txn: *mut MDB_txn,
         dbi: MDB_dbi,
@@ -1045,6 +1085,7 @@ extern "C" {
     #[doc = "\t<li>#MDB_NOTFOUND - the key was not in the database."]
     #[doc = "\t<li>EINVAL - an invalid parameter was specified."]
     #[doc = " </ul>"]
+    #[link_name = "pants_lmdb_mdb_get"]
     pub fn mdb_get(
         txn: *mut MDB_txn,
         dbi: MDB_dbi,
@@ -1099,6 +1140,7 @@ extern "C" {
     #[doc = "\t<li>EACCES - an attempt was made to write in a read-only transaction."]
     #[doc = "\t<li>EINVAL - an invalid parameter was specified."]
     #[doc = " </ul>"]
+    #[link_name = "pants_lmdb_mdb_put"]
     pub fn mdb_put(
         txn: *mut MDB_txn,
         dbi: MDB_dbi,
@@ -1129,6 +1171,7 @@ extern "C" {
     #[doc = "\t<li>EACCES - an attempt was made to write in a read-only transaction."]
     #[doc = "\t<li>EINVAL - an invalid parameter was specified."]
     #[doc = " </ul>"]
+    #[link_name = "pants_lmdb_mdb_del"]
     pub fn mdb_del(
         txn: *mut MDB_txn,
         dbi: MDB_dbi,
@@ -1158,6 +1201,7 @@ extern "C" {
     #[doc = " <ul>"]
     #[doc = "\t<li>EINVAL - an invalid parameter was specified."]
     #[doc = " </ul>"]
+    #[link_name = "pants_lmdb_mdb_cursor_open"]
     pub fn mdb_cursor_open(
         txn: *mut MDB_txn,
         dbi: MDB_dbi,
@@ -1170,6 +1214,7 @@ extern "C" {
     #[doc = " The cursor handle will be freed and must not be used again after this call."]
     #[doc = " Its transaction must still be live if it is a write-transaction."]
     #[doc = " @param[in] cursor A cursor handle returned by #mdb_cursor_open()"]
+    #[link_name = "pants_lmdb_mdb_cursor_close"]
     pub fn mdb_cursor_close(cursor: *mut MDB_cursor);
 }
 extern "C" {
@@ -1188,18 +1233,21 @@ extern "C" {
     #[doc = " <ul>"]
     #[doc = "\t<li>EINVAL - an invalid parameter was specified."]
     #[doc = " </ul>"]
+    #[link_name = "pants_lmdb_mdb_cursor_renew"]
     pub fn mdb_cursor_renew(txn: *mut MDB_txn, cursor: *mut MDB_cursor) -> ::libc::c_int;
 }
 extern "C" {
     #[doc = " @brief Return the cursor's transaction handle."]
     #[doc = ""]
     #[doc = " @param[in] cursor A cursor handle returned by #mdb_cursor_open()"]
+    #[link_name = "pants_lmdb_mdb_cursor_txn"]
     pub fn mdb_cursor_txn(cursor: *mut MDB_cursor) -> *mut MDB_txn;
 }
 extern "C" {
     #[doc = " @brief Return the cursor's database handle."]
     #[doc = ""]
     #[doc = " @param[in] cursor A cursor handle returned by #mdb_cursor_open()"]
+    #[link_name = "pants_lmdb_mdb_cursor_dbi"]
     pub fn mdb_cursor_dbi(cursor: *mut MDB_cursor) -> MDB_dbi;
 }
 extern "C" {
@@ -1221,6 +1269,7 @@ extern "C" {
     #[doc = "\t<li>#MDB_NOTFOUND - no matching key found."]
     #[doc = "\t<li>EINVAL - an invalid parameter was specified."]
     #[doc = " </ul>"]
+    #[link_name = "pants_lmdb_mdb_cursor_get"]
     pub fn mdb_cursor_get(
         cursor: *mut MDB_cursor,
         key: *mut MDB_val,
@@ -1287,6 +1336,7 @@ extern "C" {
     #[doc = "\t<li>EACCES - an attempt was made to write in a read-only transaction."]
     #[doc = "\t<li>EINVAL - an invalid parameter was specified."]
     #[doc = " </ul>"]
+    #[link_name = "pants_lmdb_mdb_cursor_put"]
     pub fn mdb_cursor_put(
         cursor: *mut MDB_cursor,
         key: *mut MDB_val,
@@ -1315,6 +1365,7 @@ extern "C" {
     #[doc = "\t<li>EACCES - an attempt was made to write in a read-only transaction."]
     #[doc = "\t<li>EINVAL - an invalid parameter was specified."]
     #[doc = " </ul>"]
+    #[link_name = "pants_lmdb_mdb_cursor_del"]
     pub fn mdb_cursor_del(cursor: *mut MDB_cursor, flags: ::libc::c_uint) -> ::libc::c_int;
 }
 extern "C" {
@@ -1329,6 +1380,7 @@ extern "C" {
     #[doc = " <ul>"]
     #[doc = "\t<li>EINVAL - cursor is not initialized, or an invalid parameter was specified."]
     #[doc = " </ul>"]
+    #[link_name = "pants_lmdb_mdb_cursor_count"]
     pub fn mdb_cursor_count(cursor: *mut MDB_cursor, countp: *mut usize) -> ::libc::c_int;
 }
 extern "C" {
@@ -1341,6 +1393,7 @@ extern "C" {
     #[doc = " @param[in] a The first item to compare"]
     #[doc = " @param[in] b The second item to compare"]
     #[doc = " @return < 0 if a < b, 0 if a == b, > 0 if a > b"]
+    #[link_name = "pants_lmdb_mdb_cmp"]
     pub fn mdb_cmp(
         txn: *mut MDB_txn,
         dbi: MDB_dbi,
@@ -1358,6 +1411,7 @@ extern "C" {
     #[doc = " @param[in] a The first item to compare"]
     #[doc = " @param[in] b The second item to compare"]
     #[doc = " @return < 0 if a < b, 0 if a == b, > 0 if a > b"]
+    #[link_name = "pants_lmdb_mdb_dcmp"]
     pub fn mdb_dcmp(
         txn: *mut MDB_txn,
         dbi: MDB_dbi,
@@ -1380,6 +1434,7 @@ extern "C" {
     #[doc = " @param[in] func A #MDB_msg_func function"]
     #[doc = " @param[in] ctx Anything the message function needs"]
     #[doc = " @return < 0 on failure, >= 0 on success."]
+    #[link_name = "pants_lmdb_mdb_reader_list"]
     pub fn mdb_reader_list(
         env: *mut MDB_env,
         func: MDB_msg_func,
@@ -1392,5 +1447,6 @@ extern "C" {
     #[doc = " @param[in] env An environment handle returned by #mdb_env_create()"]
     #[doc = " @param[out] dead Number of stale slots that were cleared"]
     #[doc = " @return 0 on success, non-zero on failure."]
+    #[link_name = "pants_lmdb_mdb_reader_check"]
     pub fn mdb_reader_check(env: *mut MDB_env, dead: *mut ::libc::c_int) -> ::libc::c_int;
 }

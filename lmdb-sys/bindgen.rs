@@ -1,7 +1,9 @@
 use bindgen::callbacks::IntKind;
 use bindgen::callbacks::ParseCallbacks;
-use std::env;
+use std::collections::BTreeMap;
+use std::fmt::Write;
 use std::path::PathBuf;
+use std::{env, fs};
 
 #[derive(Debug)]
 struct Callbacks;
@@ -55,7 +57,6 @@ pub fn generate() {
         .blacklist_item("mode_t")
         .blacklist_item("mdb_mode_t")
         .blacklist_item("mdb_filehandle_t")
-        .blacklist_item("^__.*")
         .parse_callbacks(Box::new(Callbacks {}))
         .layout_tests(false)
         .prepend_enum_name(false)
@@ -63,7 +64,48 @@ pub fn generate() {
         .generate()
         .expect("Unable to generate bindings");
 
-    bindings
-        .write_to_file(out_path.join("bindings.rs"))
-        .expect("Couldn't write bindings!");
+    // Bindgen 0.53 has no callback for a function's linker name.
+    let mut public = BTreeMap::new();
+    for line in include_str!("native/prefix.h")
+        .lines()
+        .take_while(|s| *s != "/* C-only helpers */")
+    {
+        if line.starts_with("#define ") {
+            let fields: Vec<_> = line.split_whitespace().collect();
+            assert_eq!(fields.len(), 3);
+            assert_eq!(fields[2], format!("pants_lmdb_{}", fields[1]));
+            assert!(public.insert(fields[1], fields[2]).is_none());
+        }
+    }
+
+    let mut output = String::new();
+    for line in bindings.to_string().lines() {
+        let decl = line.trim_start();
+        // Let bindgen inspect system typedefs (notably Darwin size_t) when
+        // deriving Copy, Clone and Debug, then omit their private aliases.
+        if decl.starts_with("pub type __") {
+            continue;
+        }
+        if decl.starts_with("pub fn ") {
+            let name = decl[7..].split('(').next().unwrap();
+            let symbol = public
+                .remove(name)
+                .expect("unknown or duplicate LMDB binding");
+            writeln!(
+                output,
+                "{}#[link_name = \"{}\"]",
+                &line[..line.len() - decl.len()],
+                symbol
+            )
+            .unwrap();
+        }
+        assert!(!decl.starts_with("pub static "), "unmapped foreign data");
+        writeln!(output, "{}", line).unwrap();
+    }
+    assert!(
+        public.is_empty(),
+        "missing bindings for {:?}",
+        public.keys()
+    );
+    fs::write(out_path.join("bindings.rs"), output).expect("Couldn't write bindings!");
 }
