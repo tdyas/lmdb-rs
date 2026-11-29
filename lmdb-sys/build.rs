@@ -87,5 +87,10 @@ fn main() {
         builder.flag("-fsanitize=fuzzer-no-link");
     }
 
-    builder.compile("pants_lmdb")
+    builder.compile("pants_lmdb");
+
+    // LMDB initializes the Windows lock file's security descriptor.
+    if env::var("CARGO_CFG_TARGET_OS").unwrap() == "windows" {
+        println!("cargo:rustc-link-lib=advapi32");
+    }
 }

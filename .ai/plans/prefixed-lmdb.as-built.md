@@ -58,3 +58,15 @@ The clean nonrecursive vendor checkout packaged both C inputs, headers, LICENSE 
 | macOS arm64 archive built by the unpacked sys package | 0a1a1357b2c4a1e24fb1493a76325aa39a247b88cbc25f51e9ba3710aea17d0a |
 
 The original wrapper test assumed a 4096-byte page and failed on this 16384-byte-page Mac on both the baseline and the vendoring commit. The updated test checks a power-of-two page size and verifies it stays constant after writes. The sys fixture test retained raw pointers into dropped temporary C strings. Its inputs now live through each native read. Apple ld still reports the upstream text_env section's missing pure-instructions flag. Rust 1.37 was not exercised. The Pants dependency update, distribution builds and cache rollback checks belong to the subsequent consumer change.
+
+The first hosted Windows smoke exposed two missing import-library references,
+InitializeSecurityDescriptor and SetSecurityDescriptorDacl. The sys build now
+links advapi32 on Windows targets. The local Linux ELF maps and disassembly
+also showed distinct live native symbols for both wrappers.
+[First hosted matrix](https://github.com/tdyas/lmdb-rs/actions/runs/46231793102)
+
+The first hosted matrix passed the full Unix job on macos-15, macos-15-intel,
+ubuntu-24.04 and ubuntu-24.04-arm, including Intel macOS runtime coexistence.
+The Windows import-library fix follows the four planned commits so the published
+branch advances by fast-forward. The fork records subsequent Windows results in
+the [branch workflow history](https://github.com/tdyas/lmdb-rs/actions/workflows/native.yml?query=branch%3Atdyas%2Fprefixed-lmdb-library).
