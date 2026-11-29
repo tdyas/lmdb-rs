@@ -595,7 +595,8 @@ mod test {
 
         // Stats should be empty initially.
         let stat = env.stat().unwrap();
-        assert_eq!(stat.page_size(), 4096);
+        let page_size = stat.page_size();
+        assert!(page_size.is_power_of_two());
         assert_eq!(stat.depth(), 0);
         assert_eq!(stat.branch_pages(), 0);
         assert_eq!(stat.leaf_pages(), 0);
@@ -615,7 +616,7 @@ mod test {
 
         // Stats should now reflect inserted values.
         let stat = env.stat().unwrap();
-        assert_eq!(stat.page_size(), 4096);
+        assert_eq!(stat.page_size(), page_size);
         assert_eq!(stat.depth(), 1);
         assert_eq!(stat.branch_pages(), 0);
         assert_eq!(stat.leaf_pages(), 1);

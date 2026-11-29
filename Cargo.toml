@@ -13,7 +13,10 @@ keywords = ["LMDB", "database", "storage-engine", "bindings", "library"]
 categories = ["database"]
 
 exclude = [
+  "/verification/",
+  "/.ai/",
   # Exclude CI config files from package.
+  "/.github/",
   "/.appveyor.yml",
   "/.travis.yml",
   "/azure-pipelines-template.yml",
