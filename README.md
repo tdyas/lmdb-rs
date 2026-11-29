@@ -9,6 +9,8 @@ Idiomatic and safe APIs for interacting with the
 This repo is a fork of [danburkert/lmdb-rs](https://github.com/danburkert/lmdb-rs)
 with fixes for issues encountered by [mozilla/rkv](https://github.com/mozilla/rkv).
 
+Every build of the Pants fork compiles the vendored LMDB 0.9.24 sources, including on hosts with a system LMDB installation.
+
 ## Building from Source
 
 ```bash
