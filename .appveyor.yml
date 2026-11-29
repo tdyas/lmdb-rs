@@ -25,8 +25,7 @@ install:
   - make -v
   - gcc -v
 
-build_script:
-  - git submodule -q update --init
+build: off
 
 test_script:
   - SET RUST_BACKTRACE=1
